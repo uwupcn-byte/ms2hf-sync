@@ -57,6 +57,7 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           MS_TOKEN: ${{ secrets.MS_TOKEN }}
         run: |
+          if [ -z "${HF_TOKEN:-}" ]; then unset HF_TOKEN; fi
           python - <<'PY'
           import os, re
           from ms2hf import ModelScopeBackend, _hf_repo_type
@@ -227,4 +228,6 @@ jobs:
           COMPARE_REPO_TYPE: ${{ inputs.repo_type }}
           COMPARE_DIRECTION: ${{ inputs.direction }}
           COMPARE_NOTE: '同步 job 结果：${{ needs.sync.result }}'
-        run: python scripts/compare.py
+        run: |
+          if [ -z "${HF_TOKEN:-}" ]; then unset HF_TOKEN; fi
+          python scripts/compare.py
